@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilotaje del Curso MUCAMPAZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#005bea);background-size:400% 400%;animation:fondo 12s ease infinite}
+@keyframes fondo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.card{width:90%;max-width:550px;background:rgba(255,255,255,.15);backdrop-filter:blur(18px);border-radius:25px;padding:35px;text-align:center;color:#fff;box-shadow:0 15px 35px rgba(0,0,0,.35)}
+.logo{font-size:70px;margin-bottom:10px}
+h1{font-size:28px;margin-bottom:10px}
+.sub{font-size:15px;opacity:.9;margin-bottom:30px}
+.info{margin:18px 0;font-size:18px}
+#contador{margin:25px 0;font-size:22px;font-weight:bold;background:rgba(255,255,255,.18);padding:15px;border-radius:15px}
+.boton{display:inline-block;margin-top:20px;padding:18px 40px;background:#00c853;color:#fff;text-decoration:none;font-size:22px;font-weight:bold;border-radius:50px;transition:.3s;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.boton:hover{transform:scale(1.06);background:#00e676}
+footer{margin-top:30px;font-size:13px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">🎓</div>
+<h1>Pilotaje del Curso MUCAMPAZ</h1>
+<p class="sub">Reunión Virtual</p>
+<div class="info">📅 <b>22 de Julio de 2026</b></div>
+<div class="info">🕗 <b>8:00 a.m.</b></div>
+<div class="info">📍 <b>Comayagua</b></div>
+<div id="contador">Calculando...</div>
+<a class="boton" href="https://meet.google.com/osa-pobs-kqo" target="_blank">🎥 Unirse a la reunión</a>
+<footer>¡Te esperamos puntualmente!</footer>
+</div>
+<script>
+const fechaEvento=new Date("2026-07-22T08:00:00");
+const contador=document.getElementById("contador");
+function actualizar(){
+ const ahora=new Date();
+ const d=fechaEvento-ahora;
+ if(d<=0){contador.innerHTML="🟢 La reunión ya está disponible.";return;}
+ const dias=Math.floor(d/86400000);
+ const horas=Math.floor((d%86400000)/3600000);
+ const minutos=Math.floor((d%3600000)/60000);
+ const segundos=Math.floor((d%60000)/1000);
+ contador.innerHTML=`⏳ Faltan<br><br>${dias} días ${horas} horas<br>${minutos} minutos ${segundos} segundos`;
+}
+actualizar();
+setInterval(actualizar,1000);
+</script>
+</body>
+</html>
