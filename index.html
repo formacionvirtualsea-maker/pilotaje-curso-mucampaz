@@ -1,54 +1,12 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pilotaje del Curso MUCAMPAZ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#005bea);background-size:400% 400%;animation:fondo 12s ease infinite}
-@keyframes fondo{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.card{width:90%;max-width:550px;background:rgba(255,255,255,.15);backdrop-filter:blur(18px);border-radius:25px;padding:35px;text-align:center;color:#fff;box-shadow:0 15px 35px rgba(0,0,0,.35)}
-.logo{font-size:70px;margin-bottom:10px}
-h1{font-size:28px;margin-bottom:10px}
-.sub{font-size:15px;opacity:.9;margin-bottom:30px}
-.info{margin:18px 0;font-size:18px}
-#contador{margin:25px 0;font-size:22px;font-weight:bold;background:rgba(255,255,255,.18);padding:15px;border-radius:15px}
-.boton{display:inline-block;margin-top:20px;padding:18px 40px;background:#00c853;color:#fff;text-decoration:none;font-size:22px;font-weight:bold;border-radius:50px;transition:.3s;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.boton:hover{transform:scale(1.06);background:#00e676}
-footer{margin-top:30px;font-size:13px;opacity:.85}
-</style>
-</head>
-<body>
-<div class="card">
-<div class="logo">🎓</div>
-<h1>Pilotaje del Curso MUCAMPAZ</h1>
-<p class="sub">Reunión Virtual</p>
-<div class="info">📅 <b>22 de Julio de 2026</b></div>
-<div class="info">🕗 <b>8:00 a.m.</b></div>
-<div class="info">📍 <b>Comayagua</b></div>
-<div id="contador">Calculando...</div>
-<a class="boton" href="https://meet.google.com/osa-pobs-kqo" target="_blank">🎥 Unirse a la reunión</a>
-<footer>¡Te esperamos puntualmente!</footer>
-</div>
-<script>
-const fechaEvento=new Date("2026-07-22T08:00:00");
-const contador=document.getElementById("contador");
-function actualizar(){
- const ahora=new Date();
- const d=fechaEvento-ahora;
- if(d<=0){contador.innerHTML="🟢 La reunión ya está disponible.";return;}
- const dias=Math.floor(d/86400000);
- const horas=Math.floor((d%86400000)/3600000);
- const minutos=Math.floor((d%3600000)/60000);
- const segundos=Math.floor((d%60000)/1000);
- contador.innerHTML=`⏳ Faltan<br><br>${dias} días ${horas} horas<br>${minutos} minutos ${segundos} segundos`;
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MUCAMPAZ</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;background:linear-gradient(135deg,#eaf8ee,#d9f0df,#b8dfc0)}.card{max-width:620px;width:100%;background:rgba(255,255,255,.82);border-radius:28px;padding:38px;text-align:center;box-shadow:0 20px 45px rgba(47,125,79,.18);position:relative;overflow:hidden}.logo{width:100%;max-width:100%;height:auto;display:block;margin:0 auto 24px;border-radius:16px}h1{color:#1f5138;font-weight:700;text-shadow:0 1px 1px rgba(255,255,255,.6)}.sub{color:#2f5d45;margin:10px 0 25px;font-weight:700}.item{background:rgba(243,251,245,.92);margin:12px 0;padding:14px;border-radius:14px;color:#1f5138;font-weight:700}#c{margin:22px 0;padding:18px;border-radius:16px;background:rgba(223,244,229,.95);color:#123d28;font-size:1.2rem;font-weight:800}a{font-weight:800;display:inline-block;margin-top:10px;background:#4caf70;color:#fff;text-decoration:none;padding:18px 34px;border-radius:50px;font-size:1.2rem;font-weight:700}</style><style>
+.card::before{
+content:"";
+position:absolute;
+inset:0;
+background:url('https://www.dropbox.com/scl/fi/7qb3a3zc0qcst825vgmn3/LOGO_fondo.png?rlkey=p824fvkqusvkfkz7faj1hl73e&st=kup1rx2y&dl=1') center center/95% auto no-repeat;
+opacity:.32;
+pointer-events:none;
+z-index:0;
 }
-actualizar();
-setInterval(actualizar,1000);
-</script>
-</body>
-</html>
+.card>*{position:relative;z-index:1;}
+</style></head><body><div class="card"><img class="logo" src="https://www.dropbox.com/scl/fi/qqt7r1yondhp7l0cvb9d0/LOGO2.png?rlkey=7cmmpsdaj4p7fhc0a0ozix93q&st=pv1btcj3&dl=1"><h1>Pilotaje del Curso MUCAMPAZ</h1><p class="sub">Invitación a reunión virtual</p><div class="item">📅 22 de julio de 2026</div><div class="item">🕗 8:00 a. m.</div><div class="item">📍 Comayagua</div><div id="c"></div><a href="https://meet.google.com/osa-pobs-kqo" target="_blank">🎥 Unirse a la reunión</a></div><script>const f=new Date("2026-07-22T08:00:00");const c=document.getElementById("c");function u(){const d=f-new Date();if(d<=0){c.innerHTML="🟢 La reunión ya está disponible.";return;}let D=Math.floor(d/86400000),H=Math.floor(d%86400000/3600000),M=Math.floor(d%3600000/60000),S=Math.floor(d%60000/1000);c.innerHTML=`⏳ Faltan <b>${D}</b> días <b>${H}</b> h <b>${M}</b> min <b>${S}</b> s`;}u();setInterval(u,1000);</script></body></html>
